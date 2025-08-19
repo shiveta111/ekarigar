@@ -19,7 +19,6 @@ const HeroSection = () => {
     return (
         <section className="bni-hero-wrapper">
             <div className="bni-hero-container">
-
                 <video
                     className="bni-hero-video"
                     autoPlay
@@ -34,9 +33,7 @@ const HeroSection = () => {
                     Your browser does not support the video tag.
                 </video>
 
-
                 <div className="video-overlay"></div>
-
 
                 <div className="bni-hero-text">
                     <h1>
@@ -57,7 +54,7 @@ const HeroSection = () => {
                     </h1>
                 </div>
 
-
+                {/* Updated button container with seamless integration */}
                 <div className="bni-button-container">
                     <a
                         href="https://www.bni.com/find-a-chapter/"
@@ -66,7 +63,7 @@ const HeroSection = () => {
                         className="bni-hero-button"
                         aria-label="Schedule a consultation with BNI"
                     >
-                        SCHEDULED CONSULTATION
+                        SCHEDULE CONSULTATION
                     </a>
                 </div>
             </div>

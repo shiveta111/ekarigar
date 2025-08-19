@@ -7,6 +7,12 @@
     --button-shadow: 0 8px 24px rgba(227, 30, 36, 0.4), 0 4px 8px rgba(0, 0, 0, 0.1);
     --button-shadow-hover: 0 12px 32px rgba(227, 30, 36, 0.5), 0 6px 12px rgba(0, 0, 0, 0.15);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Button cutout variables */
+    --button-width: 260px;
+    --button-height: 70px;
+    --button-radius: 20px;
+    --button-margin: 20px;
 }
 
 .bni-hero-wrapper {
@@ -40,6 +46,7 @@
     display: none !important;
 }
 
+/* Simple rectangular cutout for button */
 .bni-hero-video,
 .video-overlay {
     position: absolute;
@@ -48,11 +55,13 @@
     width: 100%;
     height: 100%;
     border-radius: var(--hero-radius);
+
+    /* Create a simple rectangular cutout in bottom-right corner */
     clip-path: polygon(0 0,
             100% 0,
-            100% calc(100% - var(--cutout-height, 120px)),
-            calc(100% - var(--cutout-width, 280px)) calc(100% - var(--cutout-height, 120px)),
-            calc(100% - var(--cutout-width, 280px)) 100%,
+            100% calc(100% - var(--button-height) - var(--button-margin) * 2),
+            calc(100% - var(--button-width) - var(--button-margin) * 2) calc(100% - var(--button-height) - var(--button-margin) * 2),
+            calc(100% - var(--button-width) - var(--button-margin) * 2) 100%,
             0 100%);
 }
 
@@ -81,14 +90,12 @@
     color: #fff;
     z-index: 2;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    max-width: calc(100% - 320px);
+    max-width: calc(100% - var(--button-width) - 100px);
 }
 
 .bni-hero-text h1 {
     font-size: clamp(32px, 5vw, 58px);
-    /* bigger */
     font-weight: 600;
-    /* less bold */
     margin: 0;
     line-height: 1.2;
     text-shadow: var(--text-shadow);
@@ -97,7 +104,6 @@
 
 .bni-hero-text .static-text {
     font-weight: 500;
-    /* lighter than rotating words */
     color: #fff;
 }
 
@@ -106,17 +112,12 @@
     display: inline-block;
     position: relative;
     height: 1.4em;
-    /* enough vertical space */
     line-height: 1.2;
     vertical-align: top;
     overflow: hidden;
-
     min-width: 260px;
-    /* FIX: bigger base width */
     max-width: 100%;
-    /* prevents overflow */
 }
-
 
 .rotating-word {
     position: absolute;
@@ -124,9 +125,7 @@
     top: 0;
     opacity: 0;
     white-space: nowrap;
-    /* ensures full word stays on one line */
     width: auto;
-    /* let word size itself */
     animation: slideDownWords 4.2s infinite;
     will-change: opacity, transform;
     backface-visibility: hidden;
@@ -172,26 +171,28 @@
     animation-delay: 2.8s;
 }
 
-/* Button */
+/* Updated button container for perfect positioning */
 .bni-button-container {
     position: absolute;
-    bottom: 20px;
-    right: 20px;
-    width: 240px;
-    height: 80px;
+    bottom: var(--button-margin);
+    right: var(--button-margin);
+    width: var(--button-width);
+    height: var(--button-height);
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 3;
+    /* Ensure button sits exactly in the cutout */
 }
 
+/* Updated button styling for seamless integration */
 .bni-hero-button {
     background: var(--button-gradient);
     color: #fff;
-    padding: 16px 28px;
-    font-size: 14px;
+    padding: 0;
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
     text-align: center;
     border: none;
     text-decoration: none;
@@ -199,23 +200,29 @@
     text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
-    border-radius: 25px;
+
+    /* Match the cutout exactly */
+    border-radius: var(--button-radius);
+    width: 100%;
+    height: 100%;
+
     box-shadow: var(--button-shadow);
     transition: var(--transition-smooth);
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 200px;
-    height: 50px;
     will-change: transform, box-shadow;
     backface-visibility: hidden;
     outline: none;
     position: relative;
+
+    /* Ensure button fills the cutout perfectly */
+    margin: 0;
 }
 
 .bni-hero-button:hover {
     background: var(--button-gradient-hover);
-    transform: translateY(-3px) scale(1.02) translateZ(0);
+    transform: translateY(-2px) scale(1.02) translateZ(0);
     box-shadow: var(--button-shadow-hover);
 }
 
@@ -241,11 +248,13 @@
     }
 }
 
-/* Responsive Tweaks */
+/* Responsive design */
 @media screen and (max-width: 1024px) {
     :root {
-        --cutout-height: 100px;
-        --cutout-width: 240px;
+        --button-width: 220px;
+        --button-height: 60px;
+        --button-radius: 18px;
+        --button-margin: 18px;
     }
 
     .bni-hero-container {
@@ -255,14 +264,16 @@
     .bni-hero-text {
         bottom: 40px;
         left: 40px;
-        max-width: calc(100% - 280px);
+        max-width: calc(100% - var(--button-width) - 80px);
     }
 }
 
 @media screen and (max-width: 768px) {
     :root {
-        --cutout-height: 80px;
-        --cutout-width: 200px;
+        --button-width: 200px;
+        --button-height: 55px;
+        --button-radius: 16px;
+        --button-margin: 16px;
     }
 
     .bni-hero-container {
@@ -272,18 +283,25 @@
     .bni-hero-text {
         bottom: 30px;
         left: 30px;
-        max-width: calc(100% - 240px);
+        max-width: calc(100% - var(--button-width) - 60px);
     }
 
     .bni-hero-text h1 {
         font-size: clamp(28px, 5vw, 46px);
     }
+
+    .bni-hero-button {
+        font-size: 12px;
+        letter-spacing: 0.8px;
+    }
 }
 
 @media screen and (max-width: 480px) {
     :root {
-        --cutout-height: 70px;
-        --cutout-width: 170px;
+        --button-width: 180px;
+        --button-height: 50px;
+        --button-radius: 14px;
+        --button-margin: 15px;
     }
 
     .bni-hero-wrapper {
@@ -298,11 +316,16 @@
     .bni-hero-text {
         bottom: 25px;
         left: 25px;
-        max-width: calc(100% - 200px);
+        max-width: calc(100% - var(--button-width) - 50px);
     }
 
     .bni-hero-text h1 {
         font-size: clamp(24px, 6vw, 38px);
+    }
+
+    .bni-hero-button {
+        font-size: 11px;
+        letter-spacing: 0.6px;
     }
 }
 
