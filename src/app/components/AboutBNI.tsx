@@ -7,9 +7,10 @@ const AboutBNI = () => {
         <section className="about-bni-wrapper">
             <div className="about-bni-container">
 
+                {/* Left Section */}
                 <div className="about-bni-left">
                     <h2 className="about-bni-heading">
-                        Partner with <span className="red">E-Karigar<sup>™</sup></span>, the world's trusted leader in <span className="red">Website Design</span> and <span className="red">Digital Transformation</span> services
+                        Partner with <span className="red">E-Karigar<sup>™</sup></span>, the world&apos;s trusted leader in <span className="red">Website Design</span> and <span className="red">Digital Transformation</span> services
                     </h2>
 
                     <div className="about-bni-video">
@@ -25,6 +26,7 @@ const AboutBNI = () => {
                     </div>
                 </div>
 
+                {/* Right Section */}
                 <div className="about-bni-right">
                     <p className="about-bni-paragraph">
                         We help <span className="black">enterprises</span> worldwide build stronger digital presence,
@@ -58,7 +60,7 @@ const AboutBNI = () => {
                         <div className="matrix-center">
                             <h3 className="matrix-center-number">10+ Years</h3>
                             <p className="matrix-center-label">
-                                of Design &<br />Development Excellence
+                                of Design &amp;<br />Development Excellence
                             </p>
                         </div>
                     </div>

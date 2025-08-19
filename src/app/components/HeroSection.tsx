@@ -4,7 +4,7 @@ import '../styles/HeroSection.css';
 
 const HeroSection = () => {
     const [currentWordIndex, setCurrentWordIndex] = useState(0);
-    const rotatingWords = ['Network', 'Identity', 'Impact'];
+    const rotatingWords = ['Presence', 'Identity', 'Impact'];
 
     useEffect(() => {
         const interval = setInterval(() => {
