@@ -1,0 +1,382 @@
+:root {
+    --hero-radius: 20px;
+    --hero-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    --text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    --button-gradient: linear-gradient(135deg, #e31e24 0%, #c41e3a 100%);
+    --button-gradient-hover: linear-gradient(135deg, #c41e3a 0%, #e31e24 100%);
+    --button-shadow: 0 8px 24px rgba(227, 30, 36, 0.4), 0 4px 8px rgba(0, 0, 0, 0.1);
+    --button-shadow-hover: 0 12px 32px rgba(227, 30, 36, 0.5), 0 6px 12px rgba(0, 0, 0, 0.15);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bni-hero-wrapper {
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    background: none !important;
+}
+
+
+.bni-hero-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 500px;
+    margin: 40px 0;
+    border-radius: var(--hero-radius);
+    overflow: hidden;
+    box-shadow: var(--hero-shadow);
+    animation: heroFadeIn 0.8s ease-out;
+    will-change: transform, opacity;
+    background: none !important;
+    isolation: isolate;
+
+}
+
+.bni-hero-wrapper::before,
+.bni-hero-wrapper::after,
+.bni-hero-container::before,
+.bni-hero-container::after {
+    display: none !important;
+}
+
+
+.bni-hero-video,
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--hero-radius);
+    clip-path: polygon(0 0,
+            100% 0,
+            100% calc(100% - var(--cutout-height, 120px)),
+            calc(100% - var(--cutout-width, 280px)) calc(100% - var(--cutout-height, 120px)),
+            calc(100% - var(--cutout-width, 280px)) 100%,
+            0 100%);
+}
+
+.bni-hero-video {
+    object-fit: cover;
+    display: block;
+    z-index: 0;
+    will-change: transform;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+
+}
+
+.video-overlay {
+    background: linear-gradient(135deg,
+            rgba(0, 0, 0, 0.5) 0%,
+            rgba(0, 0, 0, 0.2) 40%,
+            rgba(0, 0, 0, 0.1) 60%,
+            rgba(0, 0, 0, 0.4) 100%);
+    z-index: 1;
+}
+
+.bni-hero-text {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    color: #fff;
+    z-index: 2;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    max-width: calc(100% - 320px);
+}
+
+.bni-hero-text h1 {
+    font-size: clamp(28px, 4.5vw, 52px);
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.1;
+    text-shadow: var(--text-shadow);
+    letter-spacing: -0.5px;
+}
+
+.bni-hero-text .static-text {
+    color: #fff;
+}
+
+.bni-hero-text .rotating-text {
+    color: #fff;
+    display: inline-block;
+    min-width: clamp(150px, 15vw, 220px);
+    position: relative;
+    height: 1.2em;
+    vertical-align: top;
+    overflow: hidden;
+
+}
+
+
+.rotating-word {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    transform: translateY(20px) translateZ(0);
+    animation: rotateWords 4.2s infinite;
+    white-space: nowrap;
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+}
+
+.rotating-word.active {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+}
+
+.rotating-word:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.rotating-word:nth-child(2) {
+    animation-delay: 1.4s;
+}
+
+.rotating-word:nth-child(3) {
+    animation-delay: 2.8s;
+}
+
+@keyframes rotateWords {
+
+    0%,
+    23% {
+        opacity: 1;
+        transform: translateY(0) scale(1) translateZ(0);
+    }
+
+    27%,
+    96% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98) translateZ(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) translateZ(0);
+    }
+}
+
+.bni-button-container {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 240px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+.bni-hero-button {
+    background: var(--button-gradient);
+    color: #fff;
+    padding: 16px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-align: center;
+    border: none;
+    text-decoration: none;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    border-radius: 25px;
+    box-shadow: var(--button-shadow);
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 200px;
+    height: 50px;
+    will-change: transform, box-shadow;
+    backface-visibility: hidden;
+    outline: none;
+    position: relative;
+}
+
+.bni-hero-button:hover {
+    background: var(--button-gradient-hover);
+    transform: translateY(-3px) scale(1.02) translateZ(0);
+    box-shadow: var(--button-shadow-hover);
+}
+
+.bni-hero-button:active {
+    transform: translateY(-1px) scale(1.01) translateZ(0);
+    box-shadow: 0 8px 24px rgba(227, 30, 36, 0.6), 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.bni-hero-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98) translateZ(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) translateZ(0);
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    :root {
+        --cutout-height: 100px;
+        --cutout-width: 240px;
+    }
+
+    .bni-hero-container {
+        height: 400px;
+    }
+
+    .bni-hero-text {
+        bottom: 40px;
+        left: 40px;
+        max-width: calc(100% - 280px);
+    }
+
+    .bni-button-container {
+        bottom: 15px;
+        right: 15px;
+        width: 210px;
+        height: 70px;
+    }
+
+    .bni-hero-button {
+        padding: 14px 24px;
+        font-size: 13px;
+        min-width: 180px;
+        height: 45px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    :root {
+        --cutout-height: 80px;
+        --cutout-width: 200px;
+    }
+
+    .bni-hero-container {
+        height: 350px;
+    }
+
+    .bni-hero-text {
+        bottom: 30px;
+        left: 30px;
+        max-width: calc(100% - 240px);
+    }
+
+    .bni-hero-text .rotating-text {
+        min-width: clamp(140px, 12vw, 180px);
+    }
+
+    .bni-button-container {
+        bottom: 12px;
+        right: 12px;
+        width: 180px;
+        height: 60px;
+    }
+
+    .bni-hero-button {
+        padding: 12px 20px;
+        font-size: 12px;
+        min-width: 160px;
+        height: 40px;
+        letter-spacing: 1px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    :root {
+        --cutout-height: 70px;
+        --cutout-width: 170px;
+    }
+
+    .bni-hero-wrapper {
+        padding: 0 15px;
+    }
+
+    .bni-hero-container {
+        height: 280px;
+        margin: 20px 0;
+    }
+
+    .bni-hero-text {
+        bottom: 25px;
+        left: 25px;
+        max-width: calc(100% - 200px);
+    }
+
+    .bni-button-container {
+        bottom: 10px;
+        right: 10px;
+        width: 150px;
+        height: 50px;
+    }
+
+    .bni-hero-button {
+        padding: 10px 16px;
+        font-size: 11px;
+        min-width: 140px;
+        height: 35px;
+        letter-spacing: 0.8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bni-hero-container {
+        animation: none;
+    }
+
+    .rotating-word {
+        animation-duration: 6s;
+
+    }
+
+    .bni-hero-button {
+        transition: none;
+    }
+
+    .bni-hero-button:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .video-overlay {
+        background: rgba(0, 0, 0, 0.7);
+    }
+
+    .bni-hero-button {
+        border: 2px solid #fff;
+    }
+}
+
+.bni-hero-wrapper,
+.bni-hero-container {
+    background-color: transparent !important;
+    background-image: none !important;
+    background: transparent !important;
+}
+
+.bni-hero-wrapper *:not(.bni-hero-video):not(.video-overlay):not(.bni-hero-button) {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+.bni-hero-wrapper {
+    background-color: transparent !important;
+    background-image: none !important;
+    background: transparent !important;
+}
