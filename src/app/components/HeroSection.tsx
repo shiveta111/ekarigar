@@ -53,8 +53,6 @@ const HeroSection = () => {
                         </span>
                     </h1>
                 </div>
-
-                {/* Updated button container with seamless integration */}
                 <div className="bni-button-container">
                     <a
                         href="https://www.bni.com/find-a-chapter/"

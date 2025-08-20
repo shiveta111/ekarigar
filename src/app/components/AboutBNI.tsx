@@ -7,7 +7,7 @@ const AboutBNI = () => {
         <section className="about-bni-wrapper">
             <div className="about-bni-container">
 
-                {/* Left Section */}
+
                 <div className="about-bni-left">
                     <h2 className="about-bni-heading">
                         Partner with <span className="red">E-Karigar<sup>™</sup></span>, the world&apos;s trusted leader in <span className="red">Website Design</span> and <span className="red">Digital Transformation</span> services
@@ -26,7 +26,6 @@ const AboutBNI = () => {
                     </div>
                 </div>
 
-                {/* Right Section */}
                 <div className="about-bni-right">
                     <p className="about-bni-paragraph">
                         We help <span className="black">enterprises</span> worldwide build stronger digital presence,
